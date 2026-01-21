@@ -30,7 +30,7 @@ public class TaskEditFileViewModelFactory
         if (!string.IsNullOrWhiteSpace(task.FilePath))
         {
             var text = _fileSystem.File.ReadAllText(task.FilePath);
-            return new ViewModels.EditFileViewModel(text, task.FilePath, _finishEditingNavigator);
+            return new ViewModels.EditFileViewModel(text, task.FilePath, _fileSystem, _finishEditingNavigator);
         }
         
         var filePath = _filePathGenerator.Generate(task);
@@ -51,6 +51,6 @@ public class TaskEditFileViewModelFactory
             .AppendLine()
             .AppendLine("========");
         
-        return new ViewModels.EditFileViewModel(stringBuilder.ToString(), filePath, _finishEditingNavigator, afterSaveCommand);
+        return new ViewModels.EditFileViewModel(stringBuilder.ToString(), filePath, _fileSystem, _finishEditingNavigator, afterSaveCommand);
     }
 }
