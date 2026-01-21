@@ -8,10 +8,14 @@
              x:DataType="vm:TaskViewModel"
              Background="#22272b"
              CornerRadius="10">
-    <Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" CornerRadius="10" Command="{Binding OpenTaskCommand}">
-        <StackPanel Margin="10">
-            <TextBlock Text="{Binding Title}" TextWrapping="Wrap"  Foreground="#b6c2cf"/>
-            <TextBlock Text="{Binding Metadata}" TextWrapping="Wrap" Foreground="#727a82" IsVisible="{Binding Metadata, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
-        </StackPanel>
-    </Button>
+    <Grid>
+        <Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" CornerRadius="10" Command="{Binding OpenTaskCommand}">
+            <StackPanel Margin="10">
+                <TextBlock Text="{Binding Title}" TextWrapping="Wrap"  Foreground="#b6c2cf"/>
+                <TextBlock Text="{Binding Metadata}" TextWrapping="Wrap" Foreground="#727a82" IsVisible="{Binding Metadata, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+            </StackPanel>
+        </Button>
+        <Button Content="X" Background="Transparent" HorizontalAlignment="Right" VerticalAlignment="Top" 
+                Command="{Binding DeleteTaskCommand}"/>
+    </Grid>
 </UserControl>
