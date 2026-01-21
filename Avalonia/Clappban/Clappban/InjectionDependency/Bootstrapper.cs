@@ -1,4 +1,5 @@
 ﻿using System.IO;
+using System.IO.Abstractions;
 using Clappban.Models.Boards;
 using Clappban.Navigation;
 using Clappban.Navigation.Navigators;
@@ -15,9 +16,16 @@ public static class Bootstrapper
         var mainViewPresenter = new MainViewModelPresenter();
         var modalViewPresenter = new ModalViewPresenter();
         
+        services.RegisterLazySingleton<IFileSystem>(() => new FileSystem());
+        
         services.RegisterLazySingleton<IBoardRepository>(() => new BoardRepository());
         
-        services.Register<ITaskViewModelFactory>(() => new TaskViewModelFactory(modalViewPresenter, new CloseModalNavigator(modalViewPresenter)));
+        services.Register<ITaskViewModelFactory>(() => 
+            new TaskViewModelFactory(
+                modalViewPresenter,
+                new CloseModalNavigator(modalViewPresenter),
+                resolver.GetRequiredService<IBoardRepository>(),
+                resolver.GetRequiredService<IFileSystem>()));
         
         services.Register<IColumnViewModelFactory>(() => new ColumnViewModelFactory(resolver.GetRequiredService<ITaskViewModelFactory>()));
         

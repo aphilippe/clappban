@@ -1,31 +1,40 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Avalonia.Platform.Storage;
 
 namespace Clappban.Models.Boards;
 
 public class Board
 {
+    private readonly List<Column> _columns;
     public Board(string name, IEnumerable<Column> columns, string filePath)
     {
         Name = name;
-        Columns = columns;
+        _columns = columns.ToList();
         FilePath = filePath;
     }
 
     public string Name { get; }
-    public IEnumerable<Column> Columns { get; }
+    public IEnumerable<Column> Columns => _columns;
     public string FilePath { get; }
 }
 
 public class Column
 {
+    private readonly List<Task> _tasks;
     public string Title { get; }
-    public IEnumerable<Task> Tasks { get; }
+
+    public IEnumerable<Task> Tasks => _tasks;
 
     public Column(string title, IEnumerable<Task> tasks)
     {
         Title = title;
-        Tasks = tasks;
+        _tasks = tasks.ToList();
+    }
+
+    public void RemoveTask(Task task)
+    {
+        _tasks.Remove(task);
     }
 }
 

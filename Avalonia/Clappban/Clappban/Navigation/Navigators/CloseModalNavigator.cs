@@ -2,7 +2,7 @@
 
 public class CloseModalNavigator : INavigator
 {
-    private ModalViewPresenter _modalViewPresenter;
+    private readonly ModalViewPresenter _modalViewPresenter;
 
     public CloseModalNavigator(ModalViewPresenter modalViewPresenter)
     {

@@ -15,6 +15,7 @@
                 <TextBlock Text="{Binding Metadata}" TextWrapping="Wrap" Foreground="#727a82" IsVisible="{Binding Metadata, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
             </StackPanel>
         </Button>
-        <Button Content="X" Background="Transparent" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+        <Button Content="X" Background="Transparent" HorizontalAlignment="Right" VerticalAlignment="Top" 
+                Command="{Binding DeleteTaskCommand}"/>
     </Grid>
 </UserControl>
