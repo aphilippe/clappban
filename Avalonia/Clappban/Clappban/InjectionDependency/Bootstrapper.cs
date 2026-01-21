@@ -31,7 +31,7 @@ public static class Bootstrapper
         
         services.Register(() => new BoardViewModelFactory(
             resolver.GetRequiredService<IColumnViewModelFactory>(),
-            new ParameterNavigator<string,EditFileViewModel>(modalViewPresenter, path => GenerateEditFileViewModel(path, modalViewPresenter)),
+            new ParameterNavigator<string,EditFileViewModel>(modalViewPresenter, path => GenerateEditFileViewModel(path, modalViewPresenter, resolver.GetRequiredService<IFileSystem>())),
             resolver.GetRequiredService<IBoardRepository>())
         );
         
@@ -45,7 +45,7 @@ public static class Bootstrapper
         services.Register(() => new MainWindowViewModel(modalViewPresenter, mainViewPresenter));
     }
 
-    private static EditFileViewModel GenerateEditFileViewModel(string path, ModalViewPresenter modalViewPresenter)
+    private static EditFileViewModel GenerateEditFileViewModel(string path, ModalViewPresenter modalViewPresenter, IFileSystem fileSystem)
     {
         string text;
         using (var sr = new StreamReader(path))
@@ -53,6 +53,6 @@ public static class Bootstrapper
              text = sr.ReadToEnd();
         }
         var finishEditingNavigator = new CloseModalNavigator(modalViewPresenter);
-        return new EditFileViewModel(text, path, finishEditingNavigator);
+        return new EditFileViewModel(text, path, fileSystem, finishEditingNavigator);
     }
 }

@@ -1,11 +1,11 @@
 ﻿using System;
 using System.IO;
+using System.IO.Abstractions;
 using System.Text;
 using System.Windows.Input;
 using Clappban.Kbn.Builders;
 using Clappban.Kbn.Readers;
 using Clappban.Navigation.Navigators;
-using Microsoft.VisualBasic.CompilerServices;
 using ReactiveUI;
 using Console = System.Console;
 using Task = System.Threading.Tasks.Task;
@@ -14,8 +14,11 @@ namespace Clappban.ViewModels;
 
 public class EditFileViewModel : ViewModelBase
 {
-    public EditFileViewModel(string text, string filePath, INavigator finishEditingNavigator, ICommand? afterSaveCommand = null)
+    private readonly IFileSystem _fileSystem;
+
+    public EditFileViewModel(string text, string filePath, IFileSystem fileSystem, INavigator finishEditingNavigator, ICommand? afterSaveCommand = null)
     {
+        _fileSystem = fileSystem;
         Text = text;
         FilePath = filePath;
         var validationCommand = ReactiveCommand.Create(() =>
@@ -55,6 +58,12 @@ public class EditFileViewModel : ViewModelBase
 
     private async Task SaveFile(string filePath)
     {
+        var folderPath = Path.GetDirectoryName(filePath);
+        if (!_fileSystem.Directory.Exists(folderPath))
+        {
+            _fileSystem.Directory.CreateDirectory(folderPath);
+        }
+        
         var streamWriter = new StreamWriter(filePath);
         await streamWriter.WriteAsync(Text);
         streamWriter.Close();
