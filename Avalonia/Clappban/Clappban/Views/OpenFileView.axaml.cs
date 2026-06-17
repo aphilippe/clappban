@@ -28,4 +28,9 @@ public partial class OpenFileView : UserControl
         
         ((OpenFileViewModel)DataContext).ReadFileCommand.Execute(files[0]);
     }
+
+    private void Control_OnLoaded(object? sender, RoutedEventArgs e)
+    {
+        ((OpenFileViewModel)DataContext).ReadInitialeFileCommand?.Execute(null);
+    }
 }
