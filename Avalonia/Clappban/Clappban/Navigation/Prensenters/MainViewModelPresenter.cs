@@ -11,7 +11,7 @@ public class MainViewModelPresenter : IViewModelPresenter
         CurrentViewModelChanged?.Invoke(this, EventArgs.Empty);
     }
     
-    public event EventHandler CurrentViewModelChanged;
+    public event EventHandler? CurrentViewModelChanged;
     public ViewModelBase? CurrentViewModel { get; private set; }
-    public string Title => CurrentViewModel.Title;
+    public string Title => CurrentViewModel?.Title ?? string.Empty;
 }

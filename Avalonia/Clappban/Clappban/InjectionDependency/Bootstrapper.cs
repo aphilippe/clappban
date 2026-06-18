@@ -35,16 +35,13 @@ public static class Bootstrapper
             resolver.GetRequiredService<IBoardRepository>())
         );
         
-        services.Register(
-            () => new OpenFileViewModel(
-                resolver.GetRequiredService<IBoardRepository>(), 
-            new ParameterNavigator<Board, BoardViewModel>(mainViewPresenter, 
+        var initialViewModel = new OpenFileViewModel(
+            resolver.GetRequiredService<IBoardRepository>(),
+            new ParameterNavigator<Board, BoardViewModel>(mainViewPresenter,
                 board => resolver.GetRequiredService<BoardViewModelFactory>().Create(board)
-                ),
-                initialFile)
-            );
-        
-        services.Register(() => new MainWindowViewModel(modalViewPresenter, mainViewPresenter));
+            ),
+            initialFile);
+        services.Register(() => new MainWindowViewModel(modalViewPresenter, mainViewPresenter, initialViewModel));
     }
 
     private static EditFileViewModel GenerateEditFileViewModel(string path, ModalViewPresenter modalViewPresenter, IFileSystem fileSystem)
