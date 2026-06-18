@@ -1,6 +1,9 @@
 ﻿using Avalonia;
 using Avalonia.ReactiveUI;
 using System;
+using System.CommandLine;
+using System.CommandLine.Parsing;
+using System.IO;
 using Clappban.InjectionDependency;
 using Projektanker.Icons.Avalonia;
 using Projektanker.Icons.Avalonia.FontAwesome;
@@ -16,7 +19,23 @@ sealed class Program
     [STAThread]
     public static void Main(string[] args)
     {
-        Bootstrapper.Register(Locator.CurrentMutable, Locator.Current);
+        var rootCommand = new RootCommand();
+        var fileOption = new Option<FileInfo>("--file")
+        {
+            Description = "The kbn file to open."
+        };
+        
+        rootCommand.Add(fileOption);
+        var argParseResult = rootCommand.Parse(args);
+        argParseResult.Invoke();
+        var initialFile = argParseResult.GetValue(fileOption);
+        
+        if (argParseResult.Errors.Count > 0)
+        {
+            return;
+        }
+        
+        Bootstrapper.Register(Locator.CurrentMutable, Locator.Current, initialFile);
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }
 

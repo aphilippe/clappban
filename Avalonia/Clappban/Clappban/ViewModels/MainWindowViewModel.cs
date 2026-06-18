@@ -16,12 +16,12 @@ public class MainWindowViewModel : ViewModelBase
     private readonly MainViewModelPresenter _mainViewModelPresenter;
     
     public MainWindowViewModel(IViewModelPresenter modalViewModelPresenterPresenter,
-        MainViewModelPresenter mainViewModelPresenter)
+        MainViewModelPresenter mainViewModelPresenter, ViewModelBase initialViewModel)
     {
         _modalViewModelPresenter = modalViewModelPresenterPresenter;
         _mainViewModelPresenter = mainViewModelPresenter;
         
-        mainViewModelPresenter.Display(Locator.Current.GetRequiredService<OpenFileViewModel>());
+        mainViewModelPresenter.Display(initialViewModel);
         mainViewModelPresenter.CurrentViewModelChanged += (_, _) =>
         {
             this.RaisePropertyChanged(nameof(ContentViewModel));
